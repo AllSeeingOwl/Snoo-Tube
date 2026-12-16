@@ -1,6 +1,11 @@
 # Station Tracker Apps Hub
 
-This repository contains a collection of web-based companion tracker apps for various twists on traditional cue sports (snooker and pool), combining them with geographic knowledge of iconic public transport networks around the world.
+**Snoo-Tube** combines cue sports with public-transport knowledge. It turns games of snooker or pool into
+trivia challenges: after potting a coloured ball, players must name a real station on a matching part of a
+city's rail network.
+
+The collection currently covers London, New York, Paris, and Tokyo. It can be used as a TV or shared-screen
+companion to track the real game, or to play a transport-themed challenge through the browser.
 
 ## The Global Hub
 
