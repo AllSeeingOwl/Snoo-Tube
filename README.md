@@ -92,3 +92,7 @@ To run the full test suite and check code test coverage (across all game variant
 ```bash
 pnpm test
 ```
+
+## Weekly Redundancy Report
+
+The `Weekly Redundancy Report` workflow scans the city apps and shared JavaScript for duplicated code every Tuesday. It can also be started manually from the Actions tab. The report is informational only, appears in the Actions summary, and is retained as a downloadable artifact for 30 days.

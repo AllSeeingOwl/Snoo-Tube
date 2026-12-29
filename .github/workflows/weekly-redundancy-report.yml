@@ -1,0 +1,43 @@
+name: Weekly Redundancy Report
+
+on:
+  schedule:
+    - cron: '0 7 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: Find duplicated JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Scan city apps and shared code
+        run: |
+          npx --yes jscpd@5.5.0 \
+            snooker pool paris tokyo-snooker tokyo-pool shared \
+            --format javascript \
+            --ignore '**/tests/**,**/node_modules/**' \
+            --min-tokens 50 \
+            --min-lines 8 \
+            --reporters markdown,json \
+            --output "$RUNNER_TEMP/jscpd-report" \
+            --exit-code=0
+
+      - name: Add report to workflow summary
+        run: cat "$RUNNER_TEMP/jscpd-report/jscpd-report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain detailed report
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-redundancy-report
+          path: ${{ runner.temp }}/jscpd-report/
+          retention-days: 30
